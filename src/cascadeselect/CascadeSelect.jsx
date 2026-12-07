@@ -6,7 +6,7 @@ import React, {
   useRef,
   useState,
 } from 'react';
-import { useClickOutside } from './hooks/useClickOutside.js';
+import { useClickOutside } from '../shared/hooks/useClickOutside.js';
 import { useBreakpoint } from './hooks/useBreakpoint.js';
 import { usePanelPlacement, useSublistPlacement } from './hooks/useOverlayPlacement.js';
 import { cn } from './utils/cn.js';

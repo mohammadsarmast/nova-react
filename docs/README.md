@@ -1,52 +1,53 @@
-# Components
-
-## Engineering review
-
-این پروژه یک کتابخانهٔ UI با هشت ورودی مستقل است. کیفیت آن باید با قرارداد API،
-دسترسی‌پذیری، رفتار در شرایط خطا و خروجی قابل اعتماد npm سنجیده شود.
-
-### اصلاحات انجام‌شده
-
-| مشکل | اصلاح |
-|---|---|
-| پاسخ دیررس جستجو می‌توانست نتیجهٔ جدید را بازنویسی کند؛ مقایسهٔ متن query برای درخواست‌های تکراری کافی نبود | شناسهٔ مستقل هر جستجو، بی‌اعتبارسازی هنگام تغییر ورودی، `AbortSignal` و لغو هنگام unmount |
-| خطای `completeMethod` می‌توانست promise مدیریت‌نشده ایجاد کند | پاک‌سازی loading، حذف نتیجهٔ نامعتبر و callback اختیاری `onError` |
-| خواندن getter مربوط به storage بیرون `try` بود | تحمل منع دسترسی مرورگر، JSON خراب و state غیرشیء |
-| خروجی CSV متن فرمول‌مانند را بدون محافظت صادر می‌کرد | خنثی‌کردن فرمول‌های متنی، حفظ اعداد منفی، escape نویسه‌های کنترلی و BOM برای فارسی |
-| چهار نسخه از hook کلیک بیرون، با نصب مجدد listener در renderها | hook مشترک با callback به‌روز، cleanup و پوشش StrictMode |
-| React 17 اعلام شده بود، اما کد از `useId` استفاده می‌کرد | اصلاح حداقل نسخه به React 18 و اختیاری‌کردن peer مربوط به Chart.js |
-| انتشار و deploy بدون اجرای تست امکان‌پذیر بود | دستور `npm run check`، CI برای pull request و کنترل قبل از انتشار و deploy |
-| پاک‌سازی build فقط برای یک ماژول فعال بود | پاک‌سازی خروجی برای هر هشت ماژول |
-| پکیج خروجی TypeScript نداشت | declaration برای هر هشت ورودی، generic گزینه‌ها و سطرها، حالت‌های انتخاب و refها؛ فایل مجزا برای ESM و CommonJS |
-| typeها در پکیج واقعی بررسی نمی‌شدند | بسته‌بندی tarball و تست مصرف‌کننده در Bundler، NodeNext ESM و NodeNext CommonJS با نمونه‌های درست و خطاهای مورد انتظار |
-| احتمال ناهماهنگی کلیدهای تم و typeها | تولید type رنگ‌ها از کلیدها و aliasهای واقعی و بررسی همگام‌بودن در CI |
-
-### اولویت‌های باقی‌مانده
-
-1. **گسترش ماتریس سازگاری:** typeهای عمومی و مصرف‌کنندهٔ tarball اکنون تست می‌شوند؛
-   بررسی نسخه‌های مختلف TypeScript و React و نمونه‌های گروه‌بندی پیچیده باید گسترش یابد.
-2. **دسترسی‌پذیری در مرورگر:** تست واقعی صفحه‌کلید، مدیریت فوکوس، screen reader، RTL
-   و overlayها با Playwright و axe؛ تست jsdom و build جای این بررسی را نمی‌گیرد.
-3. **مرزبندی کامپوننت‌های بزرگ:** استخراج منطق جستجو از AutoComplete و منطق state،
-   ویرایش و انتخاب از DataTable با حفظ API و تست رفتاری.
-4. **استاندارد کد:** افزودن ESLint با قواعد Hooks و دسترسی‌پذیری، سپس اصلاح تدریجی
-   موارد موجود و فعال‌کردن بررسی آن در CI.
-5. **سیستم طراحی و مستندات:** توکن‌های مشترک رنگ، فاصله، فوکوس و حرکت؛ مثال‌های
-   تعاملی برای حالت‌های loading، empty، error، disabled و تم روشن/تیره در هر هشت ماژول.
-6. **کارایی و انتشار:** تعیین بودجهٔ حجم bundle و سنجش عملکرد جدول و لیست‌های بزرگ،
-   و تست نصب مستقل dependencyها برای هر ورودی.
-
-این مرور و اصلاحات، بررسی کامل بصری یا تأیید جامع دسترسی‌پذیری محسوب نمی‌شود.
+# Documentation
 
 | Component | Import | Docs |
 |-----------|--------|------|
 | AutoComplete | `nova-react/autocomplete` | [AutoComplete](./autocomplete.md) |
 | Button | `nova-react/button` | [Button](./button.md) |
+| Calendar | `nova-react/calendar` | [Calendar](../README.md#calendar) |
+| CascadeSelect | `nova-react/cascadeselect` | [CascadeSelect](../README.md#cascadeselect) |
 | Chart | `nova-react/chart` | [Chart](./chart.md) |
 | DataTable | `nova-react/datatable` | [DataTable](./datatable.md) |
+| Toast | `nova-react/toast` | [Toast](../README.md#toast) |
+| Workspace | `nova-react/workspace` | [Workspace](../README.md#workspace) |
 
-```bash
-npm install nova-react
-```
+## Development
 
-[← Back to main README](../README.md)
+Use Node.js 24 and install dependencies with `npm ci`.
+
+| Command | Purpose |
+|---------|---------|
+| `npm run demo` | Start the component demos |
+| `npm test` | Run component and utility tests |
+| `npm run build` | Build ESM, CommonJS, CSS and TypeScript declarations |
+| `npm run test:types` | Check consumer examples against the packed npm artifact; run build first |
+| `npm run types:sync` | Regenerate theme declarations after changing color keys or aliases |
+| `npm run check` | Run all checks, including demo builds and package entry validation |
+
+## Contributing
+
+Keep component-specific code in its module under `src`. Share behavior through
+`src/shared` when multiple components use it. Each component has its own public
+entry point and stylesheet; importing one component should not pull in the others.
+
+When changing public props or exports, update the corresponding `index.d.ts`,
+usage documentation and consumer fixtures in `tests/types`. Add regression tests
+for behavior changes. Keep controlled and uncontrolled modes, RTL and both themes
+in mind when changing interactions or styling.
+
+Async searches accept an `AbortSignal`. Results belong to the request that
+started them, including when a later request uses the same query. Keep storage
+optional: denied access or corrupt persisted data should not break a component.
+
+Run `npm run check` before submitting changes. CI runs the same command for pull
+requests and before demo deployment. Publishing also requires these checks to pass.
+
+## Planned work
+
+- Browser tests for keyboard navigation, focus, overlays and screen readers.
+- A compatibility matrix for React and TypeScript versions.
+- Smaller state and rendering modules for AutoComplete and DataTable.
+- ESLint checks for Hooks and accessibility.
+- Shared design tokens and bundle-size budgets for each entry point.
+
+[Back to the main README](../README.md)

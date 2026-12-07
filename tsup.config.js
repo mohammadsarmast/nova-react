@@ -1,5 +1,16 @@
 import { defineConfig } from 'tsup';
-import { copyFileSync, mkdirSync } from 'fs';
+import { copyFileSync, mkdirSync } from 'node:fs';
+
+const components = [
+  'autocomplete',
+  'button',
+  'chart',
+  'datatable',
+  'workspace',
+  'calendar',
+  'cascadeselect',
+  'toast',
+];
 
 function copyTypes(name) {
   mkdirSync('dist/shared', { recursive: true });
@@ -25,77 +36,12 @@ const shared = {
   },
 };
 
-export default defineConfig([
-  {
-    ...shared,
-    entry: ['src/autocomplete/index.js'],
-    outDir: 'dist/autocomplete',
-    onSuccess() {
-      copyFileSync('src/autocomplete/styles/autocomplete.css', 'dist/autocomplete/index.css');
-      copyTypes('autocomplete');
-    },
+export default defineConfig(components.map((component) => ({
+  ...shared,
+  entry: [`src/${component}/index.js`],
+  outDir: `dist/${component}`,
+  onSuccess() {
+    copyFileSync(`src/${component}/styles/${component}.css`, `dist/${component}/index.css`);
+    copyTypes(component);
   },
-  {
-    ...shared,
-    entry: ['src/button/index.js'],
-    outDir: 'dist/button',
-    onSuccess() {
-      copyFileSync('src/button/styles/button.css', 'dist/button/index.css');
-      copyTypes('button');
-    },
-  },
-  {
-    ...shared,
-    entry: ['src/chart/index.js'],
-    outDir: 'dist/chart',
-    onSuccess() {
-      copyFileSync('src/chart/styles/chart.css', 'dist/chart/index.css');
-      copyTypes('chart');
-    },
-  },
-  {
-    ...shared,
-    entry: ['src/datatable/index.js'],
-    outDir: 'dist/datatable',
-    onSuccess() {
-      copyFileSync('src/datatable/styles/datatable.css', 'dist/datatable/index.css');
-      copyTypes('datatable');
-    },
-  },
-  {
-    ...shared,
-    entry: ['src/workspace/index.js'],
-    outDir: 'dist/workspace',
-    onSuccess() {
-      copyFileSync('src/workspace/styles/workspace.css', 'dist/workspace/index.css');
-      copyTypes('workspace');
-    },
-  },
-  {
-    ...shared,
-    entry: ['src/calendar/index.js'],
-    outDir: 'dist/calendar',
-    onSuccess() {
-      copyFileSync('src/calendar/styles/calendar.css', 'dist/calendar/index.css');
-      copyTypes('calendar');
-    },
-  },
-  {
-    ...shared,
-    entry: ['src/cascadeselect/index.js'],
-    outDir: 'dist/cascadeselect',
-    onSuccess() {
-      copyFileSync('src/cascadeselect/styles/cascadeselect.css', 'dist/cascadeselect/index.css');
-      copyTypes('cascadeselect');
-    },
-  },
-  {
-    ...shared,
-    entry: ['src/toast/index.js'],
-    outDir: 'dist/toast',
-    onSuccess() {
-      copyFileSync('src/toast/styles/toast.css', 'dist/toast/index.css');
-      copyTypes('toast');
-    },
-  },
-]);
+})));

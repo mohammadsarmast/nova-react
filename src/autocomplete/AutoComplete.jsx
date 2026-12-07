@@ -8,7 +8,7 @@ import React, {
   useState,
 } from 'react';
 import { createPortal } from 'react-dom';
-import { useClickOutside } from './hooks/useClickOutside.js';
+import { useClickOutside } from '../shared/hooks/useClickOutside.js';
 import { useDebouncedCallback } from './hooks/useDebounce.js';
 import { useVirtualScroll } from './hooks/useVirtualScroll.js';
 import {

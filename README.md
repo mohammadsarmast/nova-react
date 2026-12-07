@@ -14,8 +14,8 @@ npm run check
 
 `npm run check` runs the tests, builds the library and all demos, and verifies
 every ESM/CommonJS entry point and exported stylesheet. Publishing runs this
-same check automatically. See [engineering notes](./docs/README.md#engineering-review)
-for the review findings and remaining priorities.
+same check automatically. See the [development guide](./docs/README.md#development)
+for the available checks and contribution guidelines.
 
 ## TypeScript
 

@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Button } from './Button.jsx';
 import { ButtonGroup } from './ButtonGroup.jsx';
-import { useClickOutside } from './hooks/useClickOutside.js';
+import { useClickOutside } from '../shared/hooks/useClickOutside.js';
 import { cn } from './utils/cn.js';
 
 function ChevronDownIcon() {

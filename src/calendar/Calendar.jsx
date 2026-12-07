@@ -7,7 +7,7 @@ import React, {
 } from 'react';
 import { CalendarIcon } from './CalendarIcons.jsx';
 import { CalendarPanel, getInitialView } from './CalendarPanel.jsx';
-import { useClickOutside } from './hooks/useClickOutside.js';
+import { useClickOutside } from '../shared/hooks/useClickOutside.js';
 import { cn } from './utils/cn.js';
 import {
   cloneDate,
