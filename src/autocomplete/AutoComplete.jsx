@@ -85,6 +85,7 @@ export function AutoComplete(props) {
     options,
     suggestions: externalSuggestions,
     completeMethod,
+    onError,
     onChange,
     onSelect,
     onShow,
@@ -167,7 +168,16 @@ export function AutoComplete(props) {
   const inputRef = useRef(null);
   const panelRef = useRef(null);
   const listRef = useRef(null);
-  const activeQueryRef = useRef('');
+  const searchVersionRef = useRef(0);
+  const searchControllerRef = useRef(null);
+
+  const cancelSearch = useCallback(() => {
+    searchVersionRef.current += 1;
+    searchControllerRef.current?.abort();
+    searchControllerRef.current = null;
+  }, []);
+
+  useEffect(() => cancelSearch, [cancelSearch]);
 
   useImperativeHandle(externalInputRef, () => inputRef.current, []);
 
@@ -299,20 +309,26 @@ export function AutoComplete(props) {
   );
 
   const debouncedComplete = useDebouncedCallback(
-    async (query, event) => {
-      if (!completeMethod) return;
-      activeQueryRef.current = query;
-      const queryAtStart = query;
+    async (query, event, version) => {
+      if (!completeMethod || searchVersionRef.current !== version) return;
+      const controller = new AbortController();
+      searchControllerRef.current = controller;
       setInternalLoading(true);
       try {
-        const result = await completeMethod({ query, originalEvent: event });
-        if (activeQueryRef.current === queryAtStart) {
+        const result = await completeMethod({ query, originalEvent: event, signal: controller.signal });
+        if (searchVersionRef.current === version) {
           if (Array.isArray(result)) {
             setInternalSuggestions(result);
           }
         }
+      } catch (error) {
+        if (searchVersionRef.current === version && !controller.signal.aborted) {
+          setInternalSuggestions([]);
+          onError?.({ error, query, originalEvent: event });
+        }
       } finally {
-        if (activeQueryRef.current === queryAtStart) {
+        if (searchVersionRef.current === version) {
+          searchControllerRef.current = null;
           setInternalLoading(false);
         }
       }
@@ -322,11 +338,12 @@ export function AutoComplete(props) {
 
   const triggerSearch = useCallback(
     (query, event) => {
+      cancelSearch();
+      setInternalLoading(false);
       const belowMin = query.length > 0 && query.length < minLength;
 
       if (belowMin) {
         debouncedComplete.cancel();
-        activeQueryRef.current = '';
         setInternalLoading(false);
         if (completeMethod) {
           setInternalSuggestions([]);
@@ -335,7 +352,7 @@ export function AutoComplete(props) {
       }
 
       if (completeMethod) {
-        debouncedComplete(query, event);
+        debouncedComplete(query, event, searchVersionRef.current);
       } else if (options && enableFilter) {
         const source = isGrouped ? groupedData?.flat ?? [] : options;
         setInternalSuggestions(
@@ -345,6 +362,7 @@ export function AutoComplete(props) {
     },
     [
       minLength,
+      cancelSearch,
       completeMethod,
       debouncedComplete,
       options,
@@ -468,6 +486,10 @@ export function AutoComplete(props) {
 
   const handleClear = (e) => {
     e.stopPropagation();
+    debouncedComplete.cancel();
+    cancelSearch();
+    setInternalLoading(false);
+    setInternalSuggestions([]);
     if (multiple) {
       updateValue([], e);
     } else {

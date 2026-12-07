@@ -1,9 +1,10 @@
 export function loadTableState(stateKey, storage = 'session') {
   if (typeof window === 'undefined' || !stateKey) return null;
-  const store = storage === 'local' ? window.localStorage : window.sessionStorage;
   try {
+    const store = storage === 'local' ? window.localStorage : window.sessionStorage;
     const raw = store.getItem(stateKey);
-    return raw ? JSON.parse(raw) : null;
+    const state = raw ? JSON.parse(raw) : null;
+    return state && typeof state === 'object' && !Array.isArray(state) ? state : null;
   } catch {
     return null;
   }
@@ -11,10 +12,10 @@ export function loadTableState(stateKey, storage = 'session') {
 
 export function saveTableState(stateKey, state, storage = 'session') {
   if (typeof window === 'undefined' || !stateKey) return;
-  const store = storage === 'local' ? window.localStorage : window.sessionStorage;
   try {
+    const store = storage === 'local' ? window.localStorage : window.sessionStorage;
     store.setItem(stateKey, JSON.stringify(state));
   } catch {
-    // ignore quota errors
+    // Persistence is optional, including when browser privacy settings deny access.
   }
 }

@@ -1,0 +1,134 @@
+import type * as React from 'react';
+import type { Locale, Theme, InteractionEvent } from '../shared/types.js';
+import type { CalendarThemeColors } from '../shared/theme-types.js';
+export type { CalendarThemeColors } from '../shared/theme-types.js';
+export { resolveCalendarThemeColors, calendarColorsToCssVars } from '../shared/theme-types.js';
+
+export type CalendarSystem = 'gregorian' | 'jalali' | 'hijri';
+export type CalendarMode = 'date' | 'datetime' | 'time' | 'month' | 'year';
+export type CalendarSelectionMode = 'single' | 'multiple' | 'range';
+export type CalendarValue<Mode extends CalendarSelectionMode = 'single'> = Mode extends 'single' ? Date | null : Date[];
+export interface CalendarProps<Mode extends CalendarSelectionMode = 'single'> {
+  value?: CalendarValue<Mode>;
+  onChange?: (event: { value: CalendarValue<Mode>; originalEvent: InteractionEvent }) => void;
+  calendarSystem?: CalendarSystem;
+  locale?: Locale;
+  rtl?: boolean;
+  theme?: Theme;
+  colors?: Partial<CalendarThemeColors>;
+  mode?: CalendarMode;
+  view?: 'date' | 'month' | 'year';
+  showTime?: boolean;
+  timeOnly?: boolean;
+  selectionMode?: Mode;
+  dateFormat?: string;
+  timeFormat?: string;
+  showIcon?: boolean;
+  showButtonBar?: boolean;
+  showWeek?: boolean;
+  showSeconds?: boolean;
+  hourFormat?: '12' | '24';
+  minDate?: Date;
+  maxDate?: Date;
+  disabled?: boolean;
+  readOnlyInput?: boolean;
+  inline?: boolean;
+  numberOfMonths?: number;
+  placeholder?: string;
+  inputId?: string;
+  name?: string;
+  className?: string;
+  inputClassName?: string;
+  panelClassName?: string;
+  icon?: React.ReactNode;
+  onShow?: () => void;
+  onHide?: () => void;
+  onFocus?: React.FocusEventHandler<HTMLInputElement>;
+  onBlur?: React.FocusEventHandler<HTMLInputElement>;
+}
+export declare function Calendar<Mode extends CalendarSelectionMode = 'single'>(props: CalendarProps<Mode>): React.JSX.Element;
+export default Calendar;
+export interface CalendarLocaleConfig {
+  firstDayOfWeek: number;
+  dayNames: string[];
+  dayNamesShort: string[];
+  dayNamesMin: string[];
+  monthNames: string[];
+  monthNamesShort: string[];
+  today: string;
+  clear: string;
+  chooseDate: string;
+  chooseMonth: string;
+  chooseYear: string;
+  prevMonth: string;
+  nextMonth: string;
+  prevYear: string;
+  nextYear: string;
+  prevDecade: string;
+  nextDecade: string;
+  am: string;
+  pm: string;
+  hour: string;
+  minute: string;
+  second: string;
+  weekHeader: string;
+  placeholder: string;
+}
+export interface TimePickerProps {
+  value?: Date | null;
+  locale: Locale;
+  localeConfig: CalendarLocaleConfig;
+  hourFormat?: '12' | '24';
+  disabled?: boolean;
+  showSeconds?: boolean;
+  onChange?: (date: Date) => void;
+}
+export declare function TimePicker(props: TimePickerProps): React.JSX.Element;
+export interface CalendarPanelProps extends Omit<CalendarProps<CalendarSelectionMode>, 'onChange' | 'onFocus' | 'onBlur'> {
+  id?: string;
+  panelView?: 'date' | 'month' | 'year' | 'time';
+  onPanelViewChange?: (view: 'date' | 'month' | 'year' | 'time') => void;
+  viewYear: number;
+  viewMonth: number;
+  onViewChange?: (year: number, month: number) => void;
+  localeConfig: CalendarLocaleConfig;
+  onSelectDay?: (date: Date, event: React.MouseEvent) => void;
+  onSelectMonth?: (month: number) => void;
+  onSelectYear?: (year: number) => void;
+  onTimeChange?: (date: Date) => void;
+  onToday?: () => void;
+  onClear?: () => void;
+}
+export declare function CalendarPanel(props: CalendarPanelProps): React.JSX.Element;
+export interface CalendarParts { year: number; month: number; day: number; hours?: number; minutes?: number; seconds?: number; ms?: number }
+export declare const CALENDAR_SYSTEMS: CalendarSystem[];
+export declare function resolveCalendarSystem(system?: CalendarSystem, locale?: string): CalendarSystem;
+export declare function toCalendarParts(date: Date | null | undefined, system?: CalendarSystem): Required<CalendarParts> | null;
+export declare function fromCalendarParts(parts: CalendarParts, system?: CalendarSystem): Date;
+export declare function fromCalendarParts(parts: null | undefined, system?: CalendarSystem): null;
+export declare function sameDay(a?: Date | null, b?: Date | null): boolean;
+export declare function today(): Date;
+export declare function normalizeValue<Mode extends CalendarSelectionMode = 'single'>(value: unknown, selectionMode?: Mode): CalendarValue<Mode>;
+export declare function getLocaleConfig(locale?: Locale): CalendarLocaleConfig;
+export declare function resolveLocale(locale?: string, rtl?: boolean): Locale;
+export declare function toLocaleDigits(value: unknown, locale?: string): string;
+export interface CalendarFormatOptions {
+  calendarSystem?: CalendarSystem;
+  locale?: Locale;
+  localeConfig?: CalendarLocaleConfig;
+  selectionMode?: CalendarSelectionMode;
+  dateFormat?: string;
+  timeFormat?: string;
+  mode?: CalendarMode;
+  timeOnly?: boolean;
+  hourFormat?: '12' | '24';
+  showSeconds?: boolean;
+}
+export declare function formatDate(date: Date | null | undefined, dateFormat?: string, options?: CalendarFormatOptions): string;
+export declare function formatCalendarValue(value: Date | Date[] | null | undefined, options?: CalendarFormatOptions): string;
+export declare function resolveCalendarMode(options: Pick<CalendarProps, 'mode' | 'view' | 'showTime' | 'timeOnly'>): CalendarMode;
+export declare function getDefaultDateFormat(mode?: CalendarMode): string;
+export declare function gregorianToJalali(year: number, month: number, day: number): { jy: number; jm: number; jd: number };
+export declare function jalaliToGregorian(year: number, month: number, day: number): { gy: number; gm: number; gd: number };
+export declare function gregorianToHijri(year: number, month: number, day: number): Pick<CalendarParts, 'year' | 'month' | 'day'>;
+export declare function hijriToGregorian(year: number, month: number, day: number): { gy: number; gm: number; gd: number };

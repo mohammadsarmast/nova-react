@@ -1,17 +1,20 @@
 import { getFieldValue } from './getFieldValue.js';
 
 function escapeCsvValue(value) {
-  const text = value == null ? '' : String(value);
-  if (/[",\n]/.test(text)) {
+  let text = value == null ? '' : String(value);
+  // Spreadsheet applications can execute formulas even inside quoted CSV cells.
+  if (typeof value === 'string' && /^(?:\s*[=+@-]|[\t\r\n])/.test(text)) {
+    text = `'${text}`;
+  }
+  if (/[",\r\n]/.test(text)) {
     return `"${text.replace(/"/g, '""')}"`;
   }
   return text;
 }
 
-export function exportDataAsCsv({
+export function createCsv({
   data = [],
   columns = [],
-  fileName = 'export',
 } = {}) {
   const exportableColumns = columns.filter((column) => column.exportable !== false && (column.field || column.header));
   const headers = exportableColumns.map((column) => column.header || column.field || '');
@@ -27,17 +30,24 @@ export function exportDataAsCsv({
     })
   );
 
-  const csv = [headers, ...rows]
+  return [headers, ...rows]
     .map((line) => line.map(escapeCsvValue).join(','))
-    .join('\n');
+    .join('\r\n');
+}
 
-  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+export function exportDataAsCsv({ fileName = 'export', ...options } = {}) {
+  // The BOM preserves Persian and other Unicode text when opened in Excel.
+  const blob = new Blob(['\uFEFF', createCsv(options)], { type: 'text/csv;charset=utf-8;' });
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
   link.download = `${fileName}.csv`;
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  URL.revokeObjectURL(url);
+  try {
+    document.body.appendChild(link);
+    link.click();
+  } finally {
+    link.remove();
+    // Let the browser start consuming the download before releasing the URL.
+    setTimeout(() => URL.revokeObjectURL(url), 0);
+  }
 }

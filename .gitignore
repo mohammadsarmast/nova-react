@@ -1,4 +1,7 @@
 node_modules/
+.npm-cache/
+.package-check-*/
+.history-backups/
 dist/
 demo/dist/
 *.log

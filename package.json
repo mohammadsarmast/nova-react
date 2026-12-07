@@ -7,43 +7,91 @@
   "type": "module",
   "exports": {
     "./autocomplete": {
-      "import": "./dist/autocomplete/index.js",
-      "require": "./dist/autocomplete/index.cjs"
+      "import": {
+        "types": "./dist/autocomplete/index.d.ts",
+        "default": "./dist/autocomplete/index.js"
+      },
+      "require": {
+        "types": "./dist/autocomplete/index.d.cts",
+        "default": "./dist/autocomplete/index.cjs"
+      }
     },
     "./autocomplete/styles.css": "./dist/autocomplete/index.css",
     "./button": {
-      "import": "./dist/button/index.js",
-      "require": "./dist/button/index.cjs"
+      "import": {
+        "types": "./dist/button/index.d.ts",
+        "default": "./dist/button/index.js"
+      },
+      "require": {
+        "types": "./dist/button/index.d.cts",
+        "default": "./dist/button/index.cjs"
+      }
     },
     "./button/styles.css": "./dist/button/index.css",
     "./chart": {
-      "import": "./dist/chart/index.js",
-      "require": "./dist/chart/index.cjs"
+      "import": {
+        "types": "./dist/chart/index.d.ts",
+        "default": "./dist/chart/index.js"
+      },
+      "require": {
+        "types": "./dist/chart/index.d.cts",
+        "default": "./dist/chart/index.cjs"
+      }
     },
     "./chart/styles.css": "./dist/chart/index.css",
     "./datatable": {
-      "import": "./dist/datatable/index.js",
-      "require": "./dist/datatable/index.cjs"
+      "import": {
+        "types": "./dist/datatable/index.d.ts",
+        "default": "./dist/datatable/index.js"
+      },
+      "require": {
+        "types": "./dist/datatable/index.d.cts",
+        "default": "./dist/datatable/index.cjs"
+      }
     },
     "./datatable/styles.css": "./dist/datatable/index.css",
     "./workspace": {
-      "import": "./dist/workspace/index.js",
-      "require": "./dist/workspace/index.cjs"
+      "import": {
+        "types": "./dist/workspace/index.d.ts",
+        "default": "./dist/workspace/index.js"
+      },
+      "require": {
+        "types": "./dist/workspace/index.d.cts",
+        "default": "./dist/workspace/index.cjs"
+      }
     },
     "./workspace/styles.css": "./dist/workspace/index.css",
     "./calendar": {
-      "import": "./dist/calendar/index.js",
-      "require": "./dist/calendar/index.cjs"
+      "import": {
+        "types": "./dist/calendar/index.d.ts",
+        "default": "./dist/calendar/index.js"
+      },
+      "require": {
+        "types": "./dist/calendar/index.d.cts",
+        "default": "./dist/calendar/index.cjs"
+      }
     },
     "./calendar/styles.css": "./dist/calendar/index.css",
     "./cascadeselect": {
-      "import": "./dist/cascadeselect/index.js",
-      "require": "./dist/cascadeselect/index.cjs"
+      "import": {
+        "types": "./dist/cascadeselect/index.d.ts",
+        "default": "./dist/cascadeselect/index.js"
+      },
+      "require": {
+        "types": "./dist/cascadeselect/index.d.cts",
+        "default": "./dist/cascadeselect/index.cjs"
+      }
     },
     "./cascadeselect/styles.css": "./dist/cascadeselect/index.css",
     "./toast": {
-      "import": "./dist/toast/index.js",
-      "require": "./dist/toast/index.cjs"
+      "import": {
+        "types": "./dist/toast/index.d.ts",
+        "default": "./dist/toast/index.js"
+      },
+      "require": {
+        "types": "./dist/toast/index.d.cts",
+        "default": "./dist/toast/index.cjs"
+      }
     },
     "./toast/styles.css": "./dist/toast/index.css"
   },
@@ -60,17 +108,28 @@
     "demo:preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "prepublishOnly": "npm run build"
+    "check": "npm test && npm run build && npm run test:types && npm run demo:build && npm run check:package",
+    "check:package": "node scripts/check-package.mjs",
+    "prepublishOnly": "npm run check",
+    "types:sync": "node scripts/sync-theme-types.mjs",
+    "test:types": "node scripts/sync-theme-types.mjs --check && node scripts/check-types.mjs"
   },
   "peerDependencies": {
-    "react": ">=17.0.0",
-    "react-dom": ">=17.0.0",
-    "chart.js": ">=4.0.0"
+    "chart.js": ">=4.0.0",
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "peerDependenciesMeta": {
+    "chart.js": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",
     "@testing-library/user-event": "^14.6.1",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
     "@vitejs/plugin-react": "^4.3.4",
     "chart.js": "^4.5.1",
     "jsdom": "^29.1.1",

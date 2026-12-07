@@ -1,0 +1,74 @@
+import type * as React from 'react';
+import type { Chart as ChartJS, ChartData, ChartOptions, ChartType, Plugin, ActiveElement, ChartEvent, LegendItem, LegendElement } from 'chart.js';
+import type { StyledProps } from '../shared/types.js';
+import type { ChartThemeColors } from '../shared/theme-types.js';
+export type { ChartThemeColors } from '../shared/theme-types.js';
+export { resolveChartThemeColors, chartThemeColorsToCssVars } from '../shared/theme-types.js';
+
+export type ChartPalette = 'nova' | 'pastel' | 'vibrant' | 'mono' | 'dark' | 'sunset';
+export interface ChartProps<T extends ChartType = 'bar'> extends StyledProps {
+  type?: T;
+  data?: ChartData<T>;
+  options?: ChartOptions<T>;
+  plugins?: Plugin<T>[];
+  width?: number | string;
+  height?: number | string;
+  aspectRatio?: number;
+  minHeight?: number | string;
+  maxHeight?: number | string;
+  responsive?: boolean;
+  maintainAspectRatio?: boolean;
+  colors?: string[];
+  palette?: ChartPalette;
+  chartColors?: Partial<ChartThemeColors>;
+  backgroundColor?: string;
+  borderColor?: string;
+  textColor?: string;
+  titleColor?: string;
+  subtitleColor?: string;
+  gridColor?: string;
+  tickColor?: string;
+  preset?: 'default' | 'minimal' | 'glass';
+  title?: string;
+  subtitle?: string;
+  showLegend?: boolean;
+  showToolbar?: boolean;
+  showGrid?: boolean;
+  animated?: boolean;
+  loading?: boolean;
+  emptyMessage?: React.ReactNode;
+  locale?: string;
+  fontFamily?: string;
+  sparkline?: boolean;
+  sparklineValue?: React.ReactNode;
+  sparklineBadge?: React.ReactNode;
+  sparklineBadgeTone?: 'up' | 'down';
+  downloadFileName?: string;
+  canvasClassName?: string;
+  canvasProps?: React.CanvasHTMLAttributes<HTMLCanvasElement>;
+  children?: React.ReactNode;
+  'aria-label'?: string;
+  onChartClick?: (event: { nativeEvent: Event | ChartEvent }, elements: ActiveElement[], chart: ChartJS<T>) => void;
+  onLegendClick?: (event: ChartEvent, item: LegendItem, legend: LegendElement<T>) => void;
+  onReady?: (chart: ChartJS<T>) => void;
+}
+export interface ChartHandle<T extends ChartType = ChartType> {
+  getChart(): ChartJS<T> | null;
+  download(fileName?: string): void;
+  reset(): void;
+  update(): void;
+}
+export declare function Chart<T extends ChartType = 'bar'>(props: ChartProps<T> & React.RefAttributes<ChartHandle<T>>): React.JSX.Element;
+export default Chart;
+export declare const palettes: Record<ChartPalette, string[]>;
+export declare function resolvePalette(name?: string): string[];
+export declare function applyPaletteToData<T extends ChartType>(data: ChartData<T>, colors: string[], type?: T): ChartData<T>;
+export declare function hasChartData(data?: { datasets?: { data?: unknown }[] } | null): boolean;
+export declare function buildDefaultOptions<T extends ChartType>(options: Pick<ChartProps<T>, 'theme' | 'preset' | 'showLegend' | 'showGrid' | 'animated' | 'rtl' | 'locale' | 'sparkline' | 'fontFamily'> & { type: T; indexAxis?: 'x' | 'y'; themeColors?: Partial<ChartThemeColors> }): ChartOptions<T>;
+/** Arrays are replaced, while nested objects are merged. */
+export declare function deepMerge<T extends object, U extends object>(target: T, source: U): Omit<T, keyof U> & U;
+export declare function styleStackedDatasets<T extends { data: unknown }>(datasets: T[], options?: { horizontal?: boolean }): T[];
+export declare function styleGroupedBarDatasets<T extends { data: unknown }>(datasets: T[], options?: { horizontal?: boolean }): T[];
+export declare function resolveLocale(rtl?: boolean, locale?: string): string;
+export declare function toPersianDigits(value: unknown): string;
+export declare function resolveChartFontFamily(container?: HTMLElement | null, fontFamily?: string): string;

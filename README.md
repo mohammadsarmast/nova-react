@@ -1,5 +1,60 @@
 # NovaReact
 
+## Runtime and development
+
+React and React DOM 18 or newer are required. Install `chart.js` 4 or newer
+when using `nova-react/chart`; the other components do not require Chart.js.
+The development and CI toolchain uses Node.js 24.
+
+```bash
+npm ci
+npm run demo
+npm run check
+```
+
+`npm run check` runs the tests, builds the library and all demos, and verifies
+every ESM/CommonJS entry point and exported stylesheet. Publishing runs this
+same check automatically. See [engineering notes](./docs/README.md#engineering-review)
+for the review findings and remaining priorities.
+
+## TypeScript
+
+All eight component entry points include declarations for ESM and CommonJS.
+Options, table rows, selection modes and component refs retain their types:
+
+```tsx
+import { createRef } from 'react';
+import { AutoComplete } from 'nova-react/autocomplete';
+import { DataTable, Column, type DataTableHandle } from 'nova-react/datatable';
+
+interface Country { code: string; name: string }
+const countries: Country[] = [{ code: 'IR', name: 'Iran' }];
+const table = createRef<DataTableHandle<Country>>();
+
+const example = <>
+  <AutoComplete
+    options={countries}
+    field="name"
+    multiple
+    onChange={({ value }) => console.log(value.map(country => country.code))}
+  />
+  <DataTable ref={table} value={countries} dataKey="code">
+    <Column<Country> field="name" body={country => country.name} />
+  </DataTable>
+</>;
+```
+
+Use an explicit row type on `Column<Row>` for typed templates: JSX children do
+not inherit the parent's generic parameter. For CascadeSelect with `optionValue`,
+use `CascadeSelect<Option, Value>` to describe the selected field's value type.
+Install React's type declarations in TypeScript consumer projects. Chart types
+use the declarations provided by Chart.js.
+
+`npm run test:types` packs the actual npm artifact and checks positive and negative
+consumer examples under Bundler ESM, NodeNext ESM and NodeNext CommonJS. It also
+checks that every runtime export has a corresponding declaration. After changing
+theme keys or aliases, run `npm run types:sync` to update their declarations.
+
 A modular React UI component library — import only what you need.
 
 ```bash

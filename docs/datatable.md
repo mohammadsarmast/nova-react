@@ -200,7 +200,7 @@ useEffect(() => {
 | `resizableColumns` | `boolean` | Enable drag-to-resize column widths |
 | `columnWidths` | `object` | Controlled column width map |
 | `onColumnResize` | `function` | `{ columnKey, width, widths }` |
-| `ref.exportCSV()` | | Export current processed rows |
+| `ref.exportCSV()` | | Export current processed rows; UTF-8 BOM, escaped cells and text formula protection |
 
 ## Column Props
 

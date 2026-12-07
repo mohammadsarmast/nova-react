@@ -1,5 +1,5 @@
 import React, { createRef } from 'react';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { DataTable, Column } from '../DataTable.jsx';
@@ -166,7 +166,7 @@ describe('DataTable', () => {
     );
 
     fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'Watch' } });
-    vi.advanceTimersByTime(300);
+    act(() => vi.advanceTimersByTime(300));
 
     expect(handleGlobalFilter).toHaveBeenCalledTimes(1);
     expect(handleFilter).not.toHaveBeenCalled();

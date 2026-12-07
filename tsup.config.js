@@ -1,10 +1,20 @@
 import { defineConfig } from 'tsup';
-import { copyFileSync } from 'fs';
+import { copyFileSync, mkdirSync } from 'fs';
+
+function copyTypes(name) {
+  mkdirSync('dist/shared', { recursive: true });
+  for (const file of ['types', 'theme-types']) {
+    copyFileSync(`src/shared/${file}.d.ts`, `dist/shared/${file}.d.ts`);
+  }
+  copyFileSync(`src/${name}/index.d.ts`, `dist/${name}/index.d.ts`);
+  copyFileSync(`src/${name}/index.d.ts`, `dist/${name}/index.d.cts`);
+}
 
 const shared = {
   format: ['esm', 'cjs'],
   dts: false,
   splitting: false,
+  clean: true,
   sourcemap: true,
   external: ['react', 'react-dom', 'chart.js'],
   injectStyle: false,
@@ -20,9 +30,9 @@ export default defineConfig([
     ...shared,
     entry: ['src/autocomplete/index.js'],
     outDir: 'dist/autocomplete',
-    clean: true,
     onSuccess() {
       copyFileSync('src/autocomplete/styles/autocomplete.css', 'dist/autocomplete/index.css');
+      copyTypes('autocomplete');
     },
   },
   {
@@ -31,6 +41,7 @@ export default defineConfig([
     outDir: 'dist/button',
     onSuccess() {
       copyFileSync('src/button/styles/button.css', 'dist/button/index.css');
+      copyTypes('button');
     },
   },
   {
@@ -39,6 +50,7 @@ export default defineConfig([
     outDir: 'dist/chart',
     onSuccess() {
       copyFileSync('src/chart/styles/chart.css', 'dist/chart/index.css');
+      copyTypes('chart');
     },
   },
   {
@@ -47,6 +59,7 @@ export default defineConfig([
     outDir: 'dist/datatable',
     onSuccess() {
       copyFileSync('src/datatable/styles/datatable.css', 'dist/datatable/index.css');
+      copyTypes('datatable');
     },
   },
   {
@@ -55,6 +68,7 @@ export default defineConfig([
     outDir: 'dist/workspace',
     onSuccess() {
       copyFileSync('src/workspace/styles/workspace.css', 'dist/workspace/index.css');
+      copyTypes('workspace');
     },
   },
   {
@@ -63,6 +77,7 @@ export default defineConfig([
     outDir: 'dist/calendar',
     onSuccess() {
       copyFileSync('src/calendar/styles/calendar.css', 'dist/calendar/index.css');
+      copyTypes('calendar');
     },
   },
   {
@@ -71,6 +86,7 @@ export default defineConfig([
     outDir: 'dist/cascadeselect',
     onSuccess() {
       copyFileSync('src/cascadeselect/styles/cascadeselect.css', 'dist/cascadeselect/index.css');
+      copyTypes('cascadeselect');
     },
   },
   {
@@ -79,6 +95,7 @@ export default defineConfig([
     outDir: 'dist/toast',
     onSuccess() {
       copyFileSync('src/toast/styles/toast.css', 'dist/toast/index.css');
+      copyTypes('toast');
     },
   },
 ]);

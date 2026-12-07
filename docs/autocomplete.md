@@ -308,22 +308,17 @@ const bigList = Array.from({ length: 5000 }, (_, i) => `Item ${i + 1}`);
 جستجوی async از سرور — با debounce و loading.
 
 ```jsx
-const [suggestions, setSuggestions] = useState([]);
-const [loading, setLoading] = useState(false);
-
-const search = async ({ query }) => {
-  setLoading(true);
-  const res = await fetch(`/api/countries?q=${query}`);
-  setSuggestions(await res.json());
-  setLoading(false);
+const search = async ({ query, signal }) => {
+  const res = await fetch(`/api/countries?q=${encodeURIComponent(query)}`, { signal });
+  if (!res.ok) throw new Error(`Search failed: ${res.status}`);
+  return res.json();
 };
 
 <AutoComplete
-  suggestions={suggestions}
   completeMethod={search}
+  onError={({ error }) => console.error(error)}
   value={value}
   onChange={(e) => setValue(e.value)}
-  loading={loading}
   minLength={2}
   delay={300}
   placeholder="Type at least 2 chars..."
@@ -334,10 +329,10 @@ const search = async ({ query }) => {
 | Props used | Description |
 |------------|-------------|
 | `completeMethod` | تابع async جستجو |
-| `suggestions` | نتایج از API |
+| `signal` | لغو fetch هنگام تغییر جستجو یا unmount |
 | `delay` | debounce (ms) |
 | `minLength` | حداقل کاراکتر قبل از جستجو |
-| `loading` | نمایش spinner |
+| `onError` | مدیریت خطای جستجوی فعال؛ loading داخلی خودکار است |
 
 **Preview:**
 
@@ -521,7 +516,8 @@ Panel position updates on scroll and resize.
 | `defaultValue` | — | مقدار پیش‌فرض uncontrolled |
 | `options` | — | لیست ثابت |
 | `suggestions` | — | نتایج dynamic از API |
-| `completeMethod` | — | `({ query }) => void \| any[]` — می‌تواند آرایه suggestions برگرداند |
+| `completeMethod` | — | `({ query, originalEvent, signal }) => void \| any[] \| Promise<void \| any[]>` — می‌تواند آرایه suggestions برگرداند؛ `signal` را می‌توان به fetch داد |
+| `onError` | — | `({ error, query, originalEvent }) => void` — خطای جستجوی فعال؛ درخواست‌های لغوشده گزارش نمی‌شوند |
 | `onChange` | — | `(e) => void` |
 | `onSelect` | — | وقتی آیتم انتخاب می‌شود |
 | `onClear` | — | وقتی clear زده می‌شود |
